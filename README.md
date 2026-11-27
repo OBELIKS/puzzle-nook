@@ -7,7 +7,8 @@ with no guessing needed.
 ## Download
 
 Get the signed APK (arm64, Android 8.0 or newer) from the
-[Releases](https://github.com/OBELIKS/puzzle-nook/releases) page.
+[Releases](https://github.com/OBELIKS/puzzle-nook/releases) page. What changed in each version:
+[CHANGELOG.md](CHANGELOG.md).
 
 ## Puzzles
 

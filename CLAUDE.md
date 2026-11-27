@@ -44,8 +44,8 @@ game's rules, encodings and difficulty levels.
   `pause()`/`resume()`. Dialogs use `NookAlertDialog`. Portrait only.
 - A new game needs: `Variant`, generator + logic + tests, view model, board, screen, `MainActivity` wiring,
   `HowToPlay`, strings in both languages.
-- Pull requests go against `main`. It gets one squashed commit per release: the maintainer applies accepted
-  changes in the development repo, and they reach `main` with the next release (the PR is then closed, not merged).
+- Pull requests go against `main`; list user-facing changes under `## Unreleased` in `CHANGELOG.md`. `main` gets
+  one squashed commit per release: accepted PRs are applied in the development repo, closed, and ship with the next release.
 
 ## Gotchas
 - Generators have wall-clock budgets, so results depend on CPU speed. Tests use half the CPU threads
