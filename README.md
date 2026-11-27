@@ -53,6 +53,16 @@ package (`sudoku`, `shade`, `slither`, `region`, `bridges`, `nonogram`, `hidato`
 generator, logic solver and state. The Compose screens and boards are in `ui`. Unit tests mirror
 those packages under `app/src/test`.
 
+## Contributing
+
+[CLAUDE.md](CLAUDE.md) holds the working notes for contributors: build and test commands, a code map,
+the project's conventions and known traps. Coding assistants such as Claude Code read it automatically,
+but it is plain Markdown and worth a look before your first change.
+
+Open pull requests against `main` and list user-facing changes under `## Unreleased` in
+[CHANGELOG.md](CHANGELOG.md). `main` receives one commit per release, so accepted pull requests are
+applied by the maintainer and ship with the next release; the pull request is then closed, not merged.
+
 ## License
 
 Copyright (C) 2026 OBELIKS
