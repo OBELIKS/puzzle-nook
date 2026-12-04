@@ -103,6 +103,12 @@ class AppSettings(context: Context) {
     /** Small handwriting becomes a note instead of an answer. */
     val smallWritingNotes: StateFlow<Boolean> = _smallNotes.asStateFlow()
 
+    private val _noteSize = MutableStateFlow(
+        prefs.getInt(KEY_NOTE_SIZE, DEFAULT_NOTE_SIZE_PERCENT).takeIf { it in NOTE_SIZE_CHOICES } ?: DEFAULT_NOTE_SIZE_PERCENT,
+    )
+    /** Writing smaller than this percentage of the cell counts as a note. */
+    val noteSizePercent: StateFlow<Int> = _noteSize.asStateFlow()
+
     private val _answerColor = MutableStateFlow(readColor(KEY_ANSWER_COLOR))
     val answerColor: StateFlow<InkColor> = _answerColor.asStateFlow()
 
@@ -157,6 +163,11 @@ class AppSettings(context: Context) {
         prefs.edit().putBoolean(KEY_SMALL_NOTES, enabled).apply()
     }
 
+    fun setNoteSizePercent(percent: Int) {
+        _noteSize.value = percent
+        prefs.edit().putInt(KEY_NOTE_SIZE, percent).apply()
+    }
+
     fun setAnswerColor(color: InkColor) {
         _answerColor.value = color
         prefs.edit().putString(KEY_ANSWER_COLOR, color.name).apply()
@@ -192,6 +203,10 @@ class AppSettings(context: Context) {
         val PENALTY_CHOICES = listOf(0, 5, 10, 15, 20, 25)
         val HINT_LIMIT_CHOICES = listOf(-1, 5, 3, 1, 0)
         val COOLDOWN_CHOICES = listOf(0, 30, 60, 120)
+        /** Default matches [com.puzzlenook.ink.SMALL_WRITING_FRACTION]. */
+        const val DEFAULT_NOTE_SIZE_PERCENT = 45
+        val NOTE_SIZE_CHOICES = listOf(30, 35, 40, 45, 50, 55, 60)
+        private const val KEY_NOTE_SIZE = "note_size_percent"
         private const val KEY_HINT_LIMIT = "hint_limit"
         private const val KEY_RISING_COST = "rising_hint_cost"
         private const val KEY_COOLDOWN = "hint_cooldown"

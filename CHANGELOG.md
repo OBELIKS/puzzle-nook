@@ -4,6 +4,12 @@ User-facing changes in each release, newest first. Downloads: [Releases](https:/
 
 ## Unreleased
 
+## 0.17.0 (05.12.2026)
+
+- Pen input: numbers can be written one after another without waiting; starting in another cell reads the previous number at once.
+- Settings: the size below which handwriting counts as a note (30–60 % of the cell, default 45 %) can be changed.
+- Settings: practice squares under Handwriting show whether a digit is read as an answer or a note; a dashed square marks the note size limit.
+
 ## 0.16.0 (22.11.2026)
 
 **Colour themes**

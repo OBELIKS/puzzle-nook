@@ -83,6 +83,9 @@ class TemplateDigitRecognizerTest {
         assertTrue(isSmallWriting(digit(30f), cellSize = 100f))   // a note in a corner
         assertTrue(!isSmallWriting(digit(70f), cellSize = 100f))  // a normal answer
         assertTrue(!isSmallWriting(emptyList(), cellSize = 100f))
+        // The size limit is a setting: 40 px counts as a note at 50 %, not at 35 %.
+        assertTrue(isSmallWriting(digit(40f), cellSize = 100f, fraction = 0.50f))
+        assertTrue(!isSmallWriting(digit(40f), cellSize = 100f, fraction = 0.35f))
     }
 
     @Test

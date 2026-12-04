@@ -15,11 +15,13 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.math.abs
 
 /**
  * Collects pen strokes written on a square board of [cells]×[cells] (coordinates in board pixels).
  * After the pen has been lifted for [PAUSE_MS] the strokes are handed over as one
- * character, mapped to the cell under their centre. A short pen dab counts as a tap.
+ * character, mapped to the cell under their centre; a stroke in another cell hands them over
+ * at once, so numbers can be written one after another. A short pen dab counts as a tap.
  */
 class InkController(
     private val scope: CoroutineScope,
@@ -64,6 +66,8 @@ class InkController(
     fun addStroke(stroke: InkStroke) {
         pending?.cancel()
         if (stroke.points.isEmpty() || boardSize <= 0f) return
+        // Writing in another cell: read the previous number now instead of after the pause.
+        if (strokes.isNotEmpty() && startsNewCell(stroke)) submit()
         if (strokes.isEmpty() && stroke.length < cellSize * TAP_FRACTION) {
             val p = stroke.points.first()
             cellAt(p.x, p.y)?.let(onTap)
@@ -104,6 +108,20 @@ class InkController(
         onCharacter(cell, all.map { it.translated(-ox, -oy) }, cs)
     }
 
+    /**
+     * True when [stroke] lies in another cell than the strokes written so far: its centre is in a
+     * different cell and at least [NEW_CELL_DISTANCE] cells from theirs (so a two-digit number
+     * that spills over a cell edge stays together).
+     */
+    private fun startsNewCell(stroke: InkStroke): Boolean {
+        val a = strokes.bounds() ?: return false
+        val b = listOf(stroke).bounds() ?: return false
+        val ax = (a[0] + a[2]) / 2; val ay = (a[1] + a[3]) / 2
+        val bx = (b[0] + b[2]) / 2; val by = (b[1] + b[3]) / 2
+        if (cellAt(ax, ay) == cellAt(bx, by)) return false
+        return maxOf(abs(ax - bx), abs(ay - by)) >= cellSize * NEW_CELL_DISTANCE
+    }
+
     private fun cellAt(x: Float, y: Float): Int? {
         if (boardSize <= 0f || x < 0 || y < 0 || x >= boardSize || y >= boardSize) return null
         return (y / cellSize).toInt().coerceIn(0, cells - 1) * cells + (x / cellSize).toInt().coerceIn(0, cells - 1)
@@ -113,6 +131,8 @@ class InkController(
         const val PAUSE_MS = 650L
         /** Strokes shorter than this fraction of a cell are taps (a "1" is much longer). */
         const val TAP_FRACTION = 0.15f
+        /** Centre distance, in cells, from which a stroke in another cell starts a new number. */
+        const val NEW_CELL_DISTANCE = 0.75f
     }
 }
 

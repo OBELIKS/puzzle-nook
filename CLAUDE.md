@@ -25,7 +25,7 @@ game's rules, encodings and difficulty levels.
 - `nonogram/` (its `Mark` enum is shared), `region/` (Shikaku), `bridges/`, `hidato/`, `ink/` (digit recognisers: ML Kit, templates)
 - `settings/`: `AppSettings`, `HelpRules.kt` (hint and reveal limits)
 - `ui/`: screens, `GameCommon`, `GameLayout`, `HowToPlay`, `PauseUi`, `NookAlertDialog`; boards in `ui/<package>`;
-  `ui/ink/` stylus input (incl. Onyx pen)
+  `ui/ink/` stylus input (incl. Onyx pen, the settings practice pad)
 - `ui/theme/`: `Theme.kt` palettes, `BoardColors.kt` (`LocalBoardColors`, `boardLines()`), `UiZoom`
 - `app/src/main/res/values/` and `values-sl/`: all UI text (English, Slovene)
 - `app/src/test/java/com/puzzlenook/`: unit tests in the same packages; fixtures in `app/src/test/resources/`

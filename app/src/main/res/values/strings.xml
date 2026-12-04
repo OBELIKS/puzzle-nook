@@ -416,7 +416,16 @@
     <string name="settings_stylus">Write numbers with a stylus</string>
     <string name="settings_stylus_description">Write straight into a cell with the S Pen or Boox pen. Fingers still tap to select.</string>
     <string name="settings_small_notes">Small writing becomes a note</string>
-    <string name="settings_small_notes_description">Write a digit small (under about half the cell) to add it as a note; write it big for the answer.</string>
+    <string name="settings_small_notes_description">Write a digit small (under the size limit below) to add it as a note; write it big for the answer.</string>
+    <string name="settings_note_size">Note size limit (share of the cell)</string>
+    <string name="note_size_choice">%1$d%%</string>
+    <string name="settings_test_pad">Try it out</string>
+    <string name="test_pad_hint">Write digits in the squares with the pen. Write smaller than the dashed square for a note.</string>
+    <string name="test_pad_hint_no_notes">Write digits in the squares with the pen.</string>
+    <string name="test_pad_answer">%1$d read as an answer (%2$d%% of the cell)</string>
+    <string name="test_pad_note">%1$d read as a note (%2$d%% of the cell)</string>
+    <string name="test_pad_unreadable">Could not read that, try again</string>
+    <string name="test_pad_clear">Clear</string>
     <string name="settings_recogniser">Recogniser</string>
     <string name="recogniser_ready">Google handwriting model (on-device)</string>
     <string name="recogniser_downloading">Downloading Google handwriting model… using built-in recogniser meanwhile</string>

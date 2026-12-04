@@ -420,7 +420,16 @@
     <string name="settings_stylus">Piši števila s pisalom</string>
     <string name="settings_stylus_description">Piši kar v celico s peresom S Pen ali Boox. S prstom še vedno izbiraš celice.</string>
     <string name="settings_small_notes">Majhno pisanje postane beležka</string>
-    <string name="settings_small_notes_description">Števko napiši majhno (pod približno polovico celice), da se doda kot beležka; za odgovor jo napiši veliko.</string>
+    <string name="settings_small_notes_description">Števko napiši majhno (manjšo od meje spodaj), da se doda kot beležka; za odgovor jo napiši veliko.</string>
+    <string name="settings_note_size">Meja velikosti beležke (delež celice)</string>
+    <string name="note_size_choice">%1$d %%</string>
+    <string name="settings_test_pad">Preizkusi</string>
+    <string name="test_pad_hint">S pisalom piši števke v kvadratke. Za beležko piši manjše od črtkanega kvadrata.</string>
+    <string name="test_pad_hint_no_notes">S pisalom piši števke v kvadratke.</string>
+    <string name="test_pad_answer">%1$d prebrano kot odgovor (%2$d %% celice)</string>
+    <string name="test_pad_note">%1$d prebrano kot beležka (%2$d %% celice)</string>
+    <string name="test_pad_unreadable">Tega ne razberem, poskusi znova.</string>
+    <string name="test_pad_clear">Počisti</string>
     <string name="settings_recogniser">Razpoznavalnik</string>
     <string name="recogniser_ready">Googlov model za rokopis (na napravi)</string>
     <string name="recogniser_downloading">Prenašam Googlov model za rokopis … medtem uporabljam vgrajeni razpoznavalnik</string>

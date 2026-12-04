@@ -13,8 +13,8 @@ android {
         minSdk = 26
         // Stay on 35: with targetSdk 36 Android 16 ignores portrait-only on large screens.
         targetSdk = 35
-        versionCode = 34
-        versionName = "0.16.0"
+        versionCode = 35
+        versionName = "0.17.0"
     }
 
     buildTypes {

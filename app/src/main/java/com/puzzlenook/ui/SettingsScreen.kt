@@ -51,6 +51,7 @@ import com.puzzlenook.settings.ThemePalette
 import com.puzzlenook.ui.theme.isDarkTheme
 import com.puzzlenook.ui.theme.schemeFor
 import com.puzzlenook.settings.InkColor
+import com.puzzlenook.ui.ink.HandwritingTestPad
 import com.puzzlenook.ui.theme.LocalBoardColors
 import com.puzzlenook.ui.theme.LocalEink
 import com.puzzlenook.ui.theme.resolveInkColor
@@ -78,6 +79,7 @@ fun SettingsScreen(settings: AppSettings, recognizer: HandwritingRecognizer, onB
     val mlKit by recognizer.mlKitState.collectAsStateWithLifecycle()
     val learned by recognizer.learnedCount.collectAsStateWithLifecycle()
     val smallNotes by settings.smallWritingNotes.collectAsStateWithLifecycle()
+    val noteSize by settings.noteSizePercent.collectAsStateWithLifecycle()
     val answerColor by settings.answerColor.collectAsStateWithLifecycle()
     val noteColor by settings.noteColor.collectAsStateWithLifecycle()
     val penalty by settings.penaltyPercent.collectAsStateWithLifecycle()
@@ -298,6 +300,22 @@ fun SettingsScreen(settings: AppSettings, recognizer: HandwritingRecognizer, onB
                     Spacer(Modifier.width(12.dp))
                     Switch(checked = smallNotes, onCheckedChange = null)
                 }
+                if (smallNotes) {
+                    Text(stringResource(R.string.settings_note_size), style = MaterialTheme.typography.labelLarge)
+                    ChipChoices(
+                        AppSettings.NOTE_SIZE_CHOICES, noteSize,
+                        { stringResource(R.string.note_size_choice, it) },
+                        settings::setNoteSizePercent,
+                    )
+                }
+                Text(stringResource(R.string.settings_test_pad), style = MaterialTheme.typography.labelLarge)
+                HandwritingTestPad(
+                    recognizer = recognizer,
+                    smallNotes = smallNotes,
+                    noteSizePercent = noteSize,
+                    answerColor = answerColor,
+                    noteColor = noteColor,
+                )
                 InfoLine(
                     stringResource(R.string.settings_recogniser),
                     stringResource(

@@ -25,10 +25,17 @@ fun List<InkStroke>.bounds(): FloatArray? {
  */
 const val SMALL_WRITING_FRACTION = 0.45f
 
-/** True when the character's larger side is under [SMALL_WRITING_FRACTION] of [cellSize]. */
-fun isSmallWriting(strokes: List<InkStroke>, cellSize: Float): Boolean {
+/** True when the character's larger side is under [fraction] of [cellSize] (user setting, default [SMALL_WRITING_FRACTION]). */
+fun isSmallWriting(strokes: List<InkStroke>, cellSize: Float, fraction: Float = SMALL_WRITING_FRACTION): Boolean {
     val b = strokes.bounds() ?: return false
-    return maxOf(b[2] - b[0], b[3] - b[1]) < cellSize * SMALL_WRITING_FRACTION
+    return maxOf(b[2] - b[0], b[3] - b[1]) < cellSize * fraction
+}
+
+/** The larger side of the written character as a percentage of [cellSize]; 0 when nothing is written. */
+fun writingSizePercent(strokes: List<InkStroke>, cellSize: Float): Int {
+    val b = strokes.bounds() ?: return 0
+    if (cellSize <= 0f) return 0
+    return Math.round(maxOf(b[2] - b[0], b[3] - b[1]) / cellSize * 100f)
 }
 
 /** A recognised digit and which engine produced it. */

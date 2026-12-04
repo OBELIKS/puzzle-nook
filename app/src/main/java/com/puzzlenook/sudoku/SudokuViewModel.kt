@@ -185,7 +185,7 @@ open class SudokuViewModel(app: Application, val variant: Variant) : AndroidView
                 return@launch
             }
             val target = current.cells[cell]
-            val small = isSmallWriting(strokes, cellSize)
+            val small = isSmallWriting(strokes, cellSize, settings.noteSizePercent.value / 100f)
             val asNote = current.notesMode || (settings.smallWritingNotes.value && small)
             val bounds = strokes.bounds()
             bounds?.let { b ->
